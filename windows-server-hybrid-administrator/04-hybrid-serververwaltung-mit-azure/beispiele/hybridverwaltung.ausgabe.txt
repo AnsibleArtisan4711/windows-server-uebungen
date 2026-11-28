@@ -1,0 +1,48 @@
+
+## 1. Verwaltungsweg: Server, Ziel und Zugang für das Verwaltungswerkzeug (Modell)
+srv-dc1      lokal   Zugang über Verwaltungsnetz
+srv-file1    lokal   Zugang über Verwaltungsnetz
+vm-az-web1   Azure   Zugang über Azure-Verbindung
+Windows Admin Center ist ein Webwerkzeug für die Verwaltung; die Einrichtung und die Anbindung an Azure wurden nicht ausgeführt.
+
+## 2. PowerShell-Remoting als Modell: ein Auftrag an viele Server, Ergebnis je Server sammeln
+srv1   ok: Dienst läuft
+srv2   ok: Dienst läuft
+srv3   Fehler: nicht erreichbar
+srv4   ok: Dienst läuft
+Beim Remoting zählen Erreichbarkeit, Authentifizierung und Berechtigung; ein Fehler eines Servers bricht die anderen nicht ab, wenn der Auftrag das so vorsieht (Fachwissen).
+
+## 3. Azure Arc: Inventar lokaler Server mit Zustand der Verbindung (erfundene Server)
+Server     System                 Status     Tage seit letztem Kontakt
+srv-file1  Windows Server 2022    verbunden  3
+srv-app2   Windows Server 2019    getrennt   45
+srv-sql1   Windows Server 2022    verbunden  1
+Server ohne Kontakt seit mehr als 7 Tagen: ['srv-app2']
+
+## 4. Richtlinien für Gastkonfiguration: Soll gegen Ist je Server (Modell, erfundene Regel)
+srv-file1  Zeitdienst läuft   konform
+srv-app2   Zeitdienst läuft   NICHT KONFORM
+srv-sql1   Zeitdienst läuft   konform
+Konformität: 2 von 3
+Azure Policy mit Gastkonfiguration prüft Einstellungen im Betriebssystem; der Auswertungsweg (Prüfen, Melden, Korrigieren) wurde nicht ausgeführt.
+
+## 5. Update-Verwaltung: Wellen mit Wartungsfenster und Neustartbedarf (Planungsmodell)
+Test      srv-test1                Fenster Di 20:00
+Standard  srv-file1, srv-app2      Fenster Sa 22:00
+Kritisch  srv-sql1                 Fenster So 02:00
+Reihenfolge: erst Test, dann Standard, zuletzt kritische Server; nach jeder Welle prüfen.
+
+## 6. Protokolle abfragen: Ereignisse nach Schweregrad zählen (Modell mit erfundenen Zeilen)
+{'Fehler': 3, 'Warnung': 1, 'Info': 1}
+Fehler je Server: {'dc1': 1, 'srv2': 2}
+Die Abfragesprache für Log Analytics (KQL) und die Anbindung wurden nicht ausgeführt; das Modell zeigt nur Zählen und Gruppieren.
+
+## 7. Defender for Cloud: Empfehlungen nach Schweregrad ordnen (erfundene Liste)
+Endpoint-Schutz fehlt      hoch     srv-app2
+Port 3389 offen            hoch     vm-az-web1
+Updates fehlen             mittel   srv-app2
+
+## 8. Fehlersuche Hybridverwaltung: Symptom zu Prüfschritt
+Server erscheint nicht in der Cloud-Ansicht   -> Agent läuft, ausgehender Zugang, Registrierungsfehler im Protokoll
+Richtlinie meldet nie                         -> Erweiterung installiert, Identität des Servers, Zeit
+Updates werden nicht angeboten                -> Zuweisung zum Wartungsplan, Scanzeitpunkt

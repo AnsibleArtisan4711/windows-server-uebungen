@@ -1,0 +1,41 @@
+
+## 1. Betriebssystem-Härtung: Ist gegen Soll (erfundene Baseline und Ist-Werte)
+SMB1                                 soll aus  ist aus  ok
+RDP-Netzwerkauthentifizierung        soll an   ist an   ok
+Dienst Druckwarteschlange auf DC     soll aus  ist an   ABWEICHUNG
+Gastkonto                            soll aus  ist aus  ok
+
+## 2. Schutz für Server: Dienste, Signaturalter, Manipulationsschutz (Statusliste als Modell)
+srv-file1  ok
+srv-app2   Signaturen älter als 3 Tage; Manipulationsschutz aus
+srv-sql1   Schutz aus; Signaturen älter als 3 Tage; Manipulationsschutz aus
+
+## 3. AD-DS-Sicherheit: Konten mit auffälligen Eigenschaften (erfundene Konten)
+anna     ok
+svc-old  Kennwort läuft nie ab; uneingeschränkte Delegierung; Dienstprinzipalname (angreifbar); Kennwort sehr alt
+ben      Kennwort läuft nie ab
+
+## 4. Identitätsschutz: auffällige Anmeldefolgen erkennen (Modell: viele Fehlversuche, dann Erfolg)
+ALARM: anna Erfolg nach 9 Fehlversuchen
+Der echte Dienst (Defender for Identity) wertet Sensoren an den Domänencontrollern aus; hier ist nur die Grundidee eines Musters gezeigt.
+
+## 5. PKI und TLS: Zertifikate nach Restlaufzeit ordnen (erfundene Zertifikate, Stichtag 2026-11-28)
+alt.lab.example     -58 Tage ABGELAUFEN
+web.lab.example      12 Tage bald erneuern
+ldap.lab.example    185 Tage ok
+
+## 6. SMB- und IPsec-Sicherheit: Einstellungen je Server vergleichen (Modell)
+srv-file1  Signatur True  Verschlüsselung True 
+srv-app2   Signatur False Verschlüsselung False
+Welche Einstellung wann sinnvoll ist, hängt von Geräten und Leistung ab; das ist Fachwissen und wurde nicht ausgeführt.
+
+## 7. JEA und LAPS: eingeschränkte Verwaltung und wechselnde lokale Kennwörter (Modell)
+helpdesk  Restart-Service  -> erlaubt
+helpdesk  Remove-Item      -> abgelehnt
+Beispiel eines zufälligen lokalen Kennworts (nur Länge, kein Wert gespeichert): 20 Zeichen
+Eine Sitzungskonfiguration mit eingeschränkten Befehlen (JEA) und wechselnde lokale Kennwörter (LAPS) sind Fachwissen; die Befehlsliste ist ein Beispiel.
+
+## 8. Fehlersuche Sicherheit: Prüfreihenfolge
+Server meldet „nicht konform“        -> welche Einstellung, Ursache (Richtlinie gegen lokale Änderung)
+Zertifikatsfehler beim Verbinden     -> Name, Laufzeit, Kette, vertrauenswürdige Stelle
+Alarm zu Anmeldungen                 -> Quelle, Konto, Zeitraum, Sperre und Kennwort-Wechsel

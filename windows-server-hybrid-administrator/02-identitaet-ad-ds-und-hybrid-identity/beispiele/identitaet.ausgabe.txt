@@ -1,0 +1,51 @@
+
+## 1. AD-DS-Architektur: Wald, Domänen, Standorte als Baum (erfundene Namen)
+lab.example
+  eu.lab.example
+  us.lab.example
+Domänen im Wald: 3 - Schema und Konfiguration gelten für den ganzen Wald, Benutzer und Computer je Domäne.
+
+## 2. Domänencontroller bereitstellen: Voraussetzungen vor der Heraufstufung prüfen (Checkliste als Modell)
+Statische IP-Adresse                                       ok
+DNS-Server zeigt auf einen vorhandenen DNS der Domäne      ok
+Zeit der Quelle abweichend < 5 Minuten                     FEHLT
+Konto mit passender Berechtigung                           ok
+Namensauflösung der Domäne                                 ok
+Heraufstufung sinnvoll: False
+Die Liste fasst bekannte Voraussetzungen als Beispiel zusammen; die Toleranz (5 Minuten) entspricht der Standardeinstellung von Kerberos nach meinem Fachwissen und wurde nicht geprüft.
+
+## 3. FSMO-Rollen und Globaler Katalog: wer hält welche Rolle, was fällt bei Ausfall aus?
+Schemamaster         Gültigkeit Wald     Halter dc1
+Domänennamenmaster   Gültigkeit Wald     Halter dc1
+PDC-Emulator         Gültigkeit Domäne   Halter dc2
+RID-Master           Gültigkeit Domäne   Halter dc2
+Infrastrukturmaster  Gültigkeit Domäne   Halter dc3
+Bei Ausfall von dc2 betroffen: ['PDC-Emulator', 'RID-Master']
+Fünf FSMO-Rollen (zwei je Wald, drei je Domäne) sind Fachwissen. Das Übertragen und Übernehmen der Rollen wurde nicht ausgeführt.
+
+## 4. RODC: was darf ein schreibgeschützter Controller zwischenspeichern? (Kennwortrichtlinie als Modell)
+filiale-user-01    darf zwischenspeichern
+dom-admin          abgelehnt (Schutz)
+filiale-admin      abgelehnt (Schutz)
+zentrale-user-07   nicht auf der Liste
+
+## 5. Standorte und Replikation: Kosten und Weg einer Änderung (kürzester Weg über Standortverknüpfungen)
+Zentrale -> Filiale2: Kosten 150 über ['Zentrale', 'Filiale1', 'Filiale2']
+Die Kosten der Standortverknüpfungen sind erfunden. Das Modell zeigt nur die Wegewahl; die Replikationstopologie von AD DS wird von einem eigenen Dienst berechnet.
+
+## 6. Vertrauensstellungen: Richtung und Transitivität (wer darf auf wen zugreifen)
+lab.example    vertraut/wird vertraut eu.lab.example     Eltern-Kind, transitiv
+lab.example    vertraut/wird vertraut partner.example    Forest-Trust, einseitig, transitiv im Wald
+Einseitig: Benutzer des vertrauten Waldes können auf Ressourcen des vertrauenden zugreifen, nicht umgekehrt (Fachwissen).
+
+## 7. Hybrid Identity: Synchronisation lokales Verzeichnis zu Cloud-Verzeichnis, Filter nach Organisationseinheit (Modell)
+anna         OU=Mitarbeiter   wird synchronisiert
+ben          OU=Mitarbeiter   wird synchronisiert
+svc-backup   OU=Dienste       bleibt lokal
+test01       OU=Test          bleibt lokal
+Welche Objekte in die Cloud gehen, steuert man mit Filtern; Dienstkonten und Testkonten oft nicht. Verfahren zur Anmeldung (Kennworthash, Passthrough, Föderation) sind Fachwissen und wurden nicht ausgeführt.
+
+## 8. Fehlersuche Identität: Symptom zu Prüfschritt
+Replikation hängt                    -> Zeit, DNS-Einträge, Standortverknüpfung, Firewall zwischen den Controllern
+Anmeldung am Standort langsam        -> Zuordnung der Subnetze zu Standorten
+Synchronisation fehlt für ein Objekt -> Filter, Attribute, Fehlerbericht des Synchronisierungsdienstes

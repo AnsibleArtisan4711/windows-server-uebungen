@@ -1,0 +1,39 @@
+
+## 1. IP-Adressierung und Routing: Zielnetz und nächster Hop bestimmen (längste Übereinstimmung)
+10.20.5.9  -> Gateway B
+10.1.1.1   -> Gateway A
+8.8.8.8    -> Standard
+
+## 2. DHCP: Bereich, Ausschlüsse und Reservierungen (Kapazitätsrechnung)
+Nutzbare Adressen 254 - Ausschluss 10 - Reservierungen 5 = im Bereich verteilbar 239
+Bei 180 Geräten und 8 Tagen Leihdauer: Auslastung 75 %
+Die Teilung der Adressbereiche zwischen zwei Servern (Failover) wurde nicht ausgeführt. Leihdauer und Auslastung sind Beispiele.
+
+## 3. DNS: Auflösung mit Zonen und Weiterleitung (Modell)
+srv1.lab.example       -> 10.20.1.10
+xyz.lab.example        -> NXDOMAIN
+www.beispiel.test      -> Weiterleitung an externen Resolver
+
+## 4. IPAM: Adressräume auf Überschneidung prüfen (erfundene Liste)
+ÜBERSCHNEIDUNG: Zentrale 10.20.0.0/16 und Filiale 10.20.5.0/24
+
+## 5. Windows-Firewall: Regelwerk prüfen (Profile, Richtung, Aktion; Modell)
+RDP  Eingehend Zulassen Profil Domäne     ok
+RDP  Eingehend Zulassen Profil Öffentlich PRÜFEN: im öffentlichen Profil offen
+SMB  Eingehend Zulassen Profil Domäne     ok
+Die drei Profile Domäne, Privat und Öffentlich sind Fachwissen; die Regeln sind erfunden.
+
+## 6. Hybrid-Anbindung: Optionen gegenüberstellen (Fachwissen, Zahlen erfunden)
+Site-to-Site-VPN         über das Internet  günstig  wechselnde Latenz
+Standleitung zur Cloud   private Leitung    teuer    planbare Latenz
+
+## 7. Remotezugriff (RRAS): Benutzer, Methode und Zielnetz (Berechtigungsmodell)
+anna  Zielnetze: ['10.20.1.0/24']
+ben   Zielnetze: kein Zugriff
+
+## 8. Fehlersuche Netzwerk: Prüfreihenfolge
+1 Adresse, Maske, Gateway des Clients
+2 Ping auf das Gateway
+3 Namensauflösung (Name gegen Adresse)
+4 Route zum Ziel und zurück
+5 Firewall am Ziel und auf dem Weg

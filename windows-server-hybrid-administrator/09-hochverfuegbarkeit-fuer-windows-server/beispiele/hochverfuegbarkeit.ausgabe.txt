@@ -1,0 +1,41 @@
+
+## 1. Failover-Cluster: Last nach Ausfall eines Knotens (Reserve-Rechnung, erfundene Zahlen)
+Last je Knoten 60 %; nach Ausfall eines Knotens je Restknoten 90 %
+N+1: bei Knotenlast über 67 % reicht die Reserve nicht.
+
+## 2. Cluster-Validierung: Prüfliste mit Ergebnis je Bereich (Modell)
+Netzwerk: zwei unabhängige Pfade                 bestanden
+Speicher: alle Knoten sehen die Datenträger      bestanden
+Systemkonfiguration: gleiche Updates             Warnung
+Inventar: gleiche Treiber                        bestanden
+Cluster erstellen sinnvoll: True (Warnungen prüfen)
+
+## 3. Quorum und Zeuge: überlebt der Cluster den Ausfall? (Mehrheitsrechnung)
+2 Knoten, Zeuge False, Ausfall von 1 Knoten -> verliert Quorum
+2 Knoten, Zeuge True , Ausfall von 1 Knoten -> läuft
+3 Knoten, Zeuge False, Ausfall von 1 Knoten -> läuft
+4 Knoten, Zeuge True , Ausfall von 2 Knoten -> läuft
+4 Knoten, Zeuge False, Ausfall von 2 Knoten -> verliert Quorum
+Die Mehrheitsregel ist vereinfacht (dynamisches Quorum und Zeugentypen wurden nicht modelliert); sie zeigt, warum zwei Knoten einen Zeugen brauchen.
+
+## 4. Geclusterte Rollen: Verteilung nach Besitzer und bevorzugtem Knoten (Modell)
+Vorher {'SQL': 'k1', 'Datei': 'k2', 'Web': 'k3'}
+Nach Ausfall von k2 {'SQL': 'k1', 'Datei': 'k1', 'Web': 'k3'}
+
+## 5. Clusterfähiges Aktualisieren: Knoten nacheinander, immer genug Knoten online (Planungsmodell)
+Lauf 1: k1 entleeren, aktualisieren, neu starten, zurück; online: k2, k3
+Lauf 2: k2 entleeren, aktualisieren, neu starten, zurück; online: k1, k3
+Lauf 3: k3 entleeren, aktualisieren, neu starten, zurück; online: k1, k2
+
+## 6. Direkte Speicherplätze: nutzbare Kapazität bei Spiegelung über mehrere Knoten (Rechnung)
+Roh 32 TB; dreifach gespiegelt nutzbar etwa 10.7 TB; abzüglich Reserve für Reparatur ein Laufwerk je Knoten: 9.3 TB
+Die Reserve und die Spiegelungsart sind Annahmen; Mindestzahl von Knoten und Datenträgern wurde nicht geprüft.
+
+## 7. Speicherreplikation: RPO bei synchroner und asynchroner Kopie (Rechnung)
+synchron   RPO 0 (kein Datenverlust, Latenz zählt)
+asynchron  RPO Verzögerung der Kopie, hier 30 s im Beispiel
+
+## 8. Fehlersuche Hochverfügbarkeit: Prüfreihenfolge
+Rolle bleibt „Offline“               -> abhängige Ressourcen, Datenträger, Netzwerkname
+Cluster verliert Quorum              -> Knotenanzahl, Zeuge, Netzwerk zwischen den Knoten
+Knoten wird aus dem Cluster entfernt -> Heartbeat-Netz, Zeitüberschreitungen, Treiber

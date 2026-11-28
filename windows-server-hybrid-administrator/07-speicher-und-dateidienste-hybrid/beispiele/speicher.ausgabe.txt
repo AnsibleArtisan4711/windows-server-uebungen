@@ -1,0 +1,41 @@
+
+## 1. Dateisystem-Grundlagen: NTFS-Rechte und Vererbung (effektive Rechte, Modell)
+anna (GG_Vertrieb) auf D:/Daten/Vertrieb: Ändern
+ben (GG_Alle) auf D:/Daten/Vertrieb: Lesen
+Die vereinfachte Rechnung kennt keine Verweigern-Einträge; NTFS wertet Verweigern vor Zulassen aus (Fachwissen).
+
+## 2. SMB-Freigaben: Freigaberecht und NTFS-Recht, es gilt das strengere (Modell)
+Freigabe Vollzugriff NTFS Lesen    -> wirksam Lesen
+Freigabe Lesen       NTFS Ändern   -> wirksam Lesen
+Freigabe Ändern      NTFS Ändern   -> wirksam Ändern
+
+## 3. DFS-Namespace: logischer Pfad zu Zielen (Modell mit Ordnerzielen)
+\\lab.example\Daten\Vertrieb -> \\srv1\Vertrieb (Ersatz: \\srv2\Vertrieb)
+
+## 4. DFS-Replikation: Änderungen abgleichen, Konflikt: letzter Schreiber gewinnt (Modell)
+plan.docx -> gewinnt Version 7 von ben ; die andere landet im Konfliktordner
+Der Konfliktordner und die Einstellungen der Replikation sind Fachwissen; die Verhaltensweise wurde nicht ausgeführt.
+
+## 5. Speicherplätze: Spiegelung und Parität, nutzbare Kapazität (Rechnung, erfundene Laufwerke)
+Einfache Spiegelung: nutzbar 3000 GB
+Dreifache Spiegelung: nutzbar 2000 GB
+Parität (1 Laufwerk Paritätsanteil, grob): nutzbar 5000 GB
+Die Rechnung ist grob (ohne Reserve und Metadaten); das Verhalten echter Pools wurde nicht geprüft.
+
+## 6. Storage Migration Service: Inventar, Übertragung, Umschalten der Identität (Ablaufplan)
+1 Quellserver inventarisieren (Freigaben, Daten, Konten)
+2 Zielserver vorbereiten
+3 Daten übertragen (mehrfach)
+4 Umschalten (Name und Adresse)
+5 Quelle abschalten nach Prüfung
+
+## 7. Azure File Sync: Cloud-Ebenen, Dateien nach Alter auslagern (Modell)
+a.pdf   zuletzt genutzt vor 400 Tagen   10 MB -> in die Cloud ausgelagert (Platzhalter)
+b.docx  zuletzt genutzt vor  30 Tagen    2 MB -> bleibt lokal
+c.zip   zuletzt genutzt vor 700 Tagen  900 MB -> in die Cloud ausgelagert (Platzhalter)
+Schwelle und Verhalten (180 Tage) sind ein Beispiel; Einstellungen und Preise wurden nicht geprüft.
+
+## 8. Fehlersuche Speicher: Prüfreihenfolge
+Zugriff verweigert                   -> Freigaberecht, NTFS-Recht, Gruppenmitgliedschaft (neue Anmeldung nötig)
+Dateien fehlen am zweiten Standort   -> Replikationsstatus, Rückstand, Konflikte
+Pool im Fehlerzustand                -> Laufwerkszustand, Reparatur, freier Platz

@@ -1,0 +1,65 @@
+
+## 1. Zertifizierungsfahrplan: Wochenplan aus Themen und verfügbarer Zeit (erfundene Zeiten)
+Woche 1: Identität          6 h
+Woche 2: Identität          2 h
+Woche 2: Verwaltung         4 h
+Woche 3: Verwaltung         2 h
+Woche 3: Netzwerk           4 h
+Woche 4: Netzwerk           2 h
+Woche 4: Speicher           4 h
+Woche 5: Speicher           2 h
+Woche 5: Sicherheit         4 h
+Woche 6: Sicherheit         4 h
+Woche 6: Hochverfügbarkeit  2 h
+Woche 7: Hochverfügbarkeit  4 h
+Woche 7: Sicherung          2 h
+Woche 8: Sicherung          4 h
+Woche 8: Migration          2 h
+Woche 9: Migration          4 h
+Gesamt: 52 Stunden in 9 Wochen bei 6 h pro Woche
+
+## 2. Lückenanalyse: eigene Einschätzung 1 bis 5 je Thema, Lernreihenfolge nach Lücke (keine Prüfungsfragen)
+Hochverfügbarkeit  Einschätzung 1  Lücke 4
+Netzwerk           Einschätzung 2  Lücke 3
+Sicherheit         Einschätzung 2  Lücke 3
+Verwaltung         Einschätzung 3  Lücke 2
+Speicher           Einschätzung 3  Lücke 2
+Sicherung          Einschätzung 3  Lücke 2
+Identität          Einschätzung 4  Lücke 1
+Migration          Einschätzung 4  Lücke 1
+Die Einschätzung trägst du selbst ein; sie ersetzt keinen Test. Prüfungsfragen oder Auszüge daraus gehören nicht in dieses Material.
+
+## 3. Wiederholungsplan: Abstände nach 1, 3, 7, 14 Tagen (Modell der verteilten Wiederholung)
+Quorum ['2026-12-01', '2026-12-02', '2026-12-04', '2026-12-08', '2026-12-15']
+Gruppenrichtlinien ['2026-12-01', '2026-12-02', '2026-12-04', '2026-12-08', '2026-12-15']
+
+## 4. Szenarien-Checkliste: Aufgaben, die du ohne Hilfe lösen können solltest (eigene Liste)
+[ ] Domänencontroller in einer Testumgebung heraufstufen und herabstufen
+[ ] Gruppenrichtlinie anlegen, verknüpfen, Ergebnis prüfen
+[ ] Server mit Azure Arc verbinden und eine Richtlinie zuweisen
+[ ] Failover-Cluster planen: Knoten, Zeuge, Netzwerk
+[ ] Sicherung wiederherstellen und Ergebnis prüfen
+Die Checkliste ist eine eigene Auswahl aus dem Kurs, keine Wiedergabe von Prüfungsinhalten.
+
+## 5. PowerShell-Übung: Lernkarten Verb-Substantiv zu Aufgabe (Fachwissen, nicht ausgeführt)
+Dienst anzeigen              Get-Service
+Benutzer im AD suchen        Get-ADUser
+Gruppenrichtlinie anlegen    New-GPO
+Rolle installieren           Install-WindowsFeature
+Die Cmdlet-Namen sind aus meinem Fachwissen und nicht geprüft; prüfe sie in der Hilfe der jeweiligen Version (Get-Help).
+
+## 6. Fehlersuche-Übung: Symptom aufschreiben, Hypothesen sortieren, Test wählen
+1 Symptom in einem Satz beschreiben
+2 Letzte Änderung benennen
+3 Hypothesen nach Wahrscheinlichkeit und Aufwand sortieren
+4 Den billigsten Test zuerst
+5 Ergebnis notieren, weitermachen oder Hypothese streichen
+
+## 7. Prüfungsstrategie: Zeit je Aufgabe aus Gesamtzeit und Anzahl (Rechnung, erfundene Zahlen)
+Zeit je Aufgabe etwa 2.1 Minuten bei 15 Minuten Reserve für Markiertes
+Die Zahlen sind erfunden; Dauer und Format einer echten Prüfung stehen in der offiziellen Beschreibung (hier nicht gelesen).
+
+## 8. Laufbahnplan: Fähigkeiten, Nachweise und nächste Schritte (Vorlage zum Ausfüllen)
+6 Monate   Testumgebung mit AD, Arc und Backup aufbauen     Nachweis: Dokumentation im Repository
+12 Monate  Zertifizierungsprüfung ablegen (optional)        Nachweis: Prüfungstermin und Ergebnis
+24 Monate  Verantwortung für ein Migrationsprojekt          Nachweis: Projektbericht

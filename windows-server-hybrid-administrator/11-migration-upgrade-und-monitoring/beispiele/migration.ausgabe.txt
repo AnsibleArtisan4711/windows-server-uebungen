@@ -1,0 +1,41 @@
+
+## 1. Bestandsbewertung: Server nach Bereitschaft für die Cloud oder Aktualisierung (erfundene Daten)
+srv-file1  Windows Server 2012 R2   Datei          Support abgelaufen/ausgelaufen: Priorität hoch
+srv-app2   Windows Server 2019      Anwendung      ok
+srv-old3   Windows Server 2008 R2   Altanwendung   Support abgelaufen/ausgelaufen: Priorität hoch
+Welche Versionen unterstützt sind, ändert sich; prüfe die Lebenszyklus-Seite von Microsoft (hier nicht gelesen).
+
+## 2. Azure Migrate: Wellenplanung nach Abhängigkeit und Größe (Modell)
+Welle 1 ['Test', 'Datei']
+Welle 2 ['App2']
+Welle 3 ['Datenbank', 'App1']
+Regel: Systeme mit gegenseitiger Abhängigkeit in dieselbe Welle; Datenbank und zugehörige Anwendung zusammen.
+
+## 3. Windows-Server-Upgrade: direktes Upgrade oder Neuaufbau mit Datenübernahme (Entscheidungsmodell)
+(2016, 2019, 'Datei') -> Neuaufbau und Migration
+(2012, 2022, 'Datei') -> Neuaufbau und Migration
+(2016, 2022, 'Domänencontroller') -> Neuen Controller aufbauen, heraufstufen, alten herabstufen
+Die Regel „mehr als zwei Versionen = Neuaufbau“ ist hier ein Beispiel und nicht die offizielle Upgrade-Matrix.
+
+## 4. AD-DS-Migration: Schritte in der richtigen Reihenfolge prüfen
+Neuen Controller aufbauen        ok
+Rollen übertragen                FALSCHE REIHENFOLGE (Soll Platz 3)
+Zum Verzeichnis hinzufügen       FALSCHE REIHENFOLGE (Soll Platz 2)
+
+## 5. IIS und Anwendungsmigration: Abhängigkeiten zusammentragen (Modell)
+Intranet -> {'rolle': 'IIS', 'db': 'SQL01', 'konto': 'svc-web', 'zertifikat': 'intranet.lab.example'}
+Vor der Migration prüfen: Bindungen, Anwendungspools, Verbindungszeichenfolgen, Zertifikate, Konten.
+
+## 6. Überwachung: Schwellen und Dauer für Alarme (Modell mit Messreihe)
+ALARM nach Messung 5 : CPU über 90 % seit 3 Messungen
+ALARM nach Messung 9 : CPU über 90 % seit 3 Messungen
+Ein Alarm mit Dauer vermeidet Meldungen bei kurzen Spitzen; Schwellen und Messreihe sind erfunden.
+
+## 7. Methodik der Fehlersuche: Hypothese, Test, Ergebnis dokumentieren
+Hypothese: DNS-Eintrag falsch   Test: Auflösung gegen den Server prüfen  Ergebnis: Eintrag war korrekt
+Hypothese: Firewall blockt      Test: Verbindung vom Nachbarn testen     Ergebnis: blockiert Port 445
+
+## 8. Fehlersuche Migration und Betrieb: Symptom zu Prüfschritt
+Anwendung nach Umzug langsam         -> Entfernung zur Datenbank, Netz, Größe der VM
+Anmeldung nach Umzug fehlerhaft      -> Konto, Namensauflösung, Zeit
+Messwerte fehlen                     -> Agent, Verbindung, Filterregeln

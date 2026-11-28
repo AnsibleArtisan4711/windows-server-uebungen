@@ -1,0 +1,44 @@
+
+## 1. DR-Planung: Dienste nach Wiederanlaufzeit (RTO) und tolerierbarem Datenverlust (RPO) ordnen (erfundene Werte)
+Dienst       RTO (h)  RPO (h) 
+AD DS        1        0.25    
+Datenbank    2        0.5     
+Dateiserver  8        24      
+Testsystem   72       168     
+
+## 2. Windows Server Backup: Plan und Aufbewahrung (Speicherbedarf grob)
+Platz bei 1 Vollsicherung + 14 Tagesinkrementen: 570 GB
+Bei wöchentlicher Vollsicherung über 4 Wochen: 2120 GB
+Die Größen sind Beispiele; Komprimierung und Deduplizierung wurden nicht berücksichtigt.
+
+## 3. Systemstatus und AD-Wiederherstellung: maßgeblich oder nicht maßgeblich (Entscheidung als Modell)
+ein Domänencontroller ausgefallen, andere intakt   -> Neu aufbauen oder nicht maßgeblich wiederherstellen (Replikation holt den Stand)
+Objekt versehentlich gelöscht                      -> Papierkorb oder maßgebliche Wiederherstellung dieses Objekts
+alle Controller zerstört                           -> ersten Controller aus Sicherung wiederherstellen, übrige neu aufbauen
+Die Fallunterscheidung ist Fachwissen; ein Wiederherstellungsversuch wurde nicht ausgeführt und sollte nur in einer Testumgebung geübt werden.
+
+## 4. Hyper-V-Replikat: Zeit seit der letzten Replikation gegen das Ziel (Modell)
+dc1    letzte Replikation vor  4 min ok
+sql1   letzte Replikation vor 20 min ÜBER dem Ziel (15 min)
+app1   letzte Replikation vor  7 min ok
+
+## 5. Azure Backup: Aufbewahrungsrichtlinie als Beispiel (täglich, wöchentlich, monatlich)
+Wiederherstellungspunkte gleichzeitig (grob): 34 {'taeglich': 14, 'woechentlich': 8, 'monatlich': 12}
+Aufbewahrung und Kosten sind Beispiele; die Preisberechnung von Azure wurde nicht nachgebildet.
+
+## 6. Azure Site Recovery: Failover-Plan mit Reihenfolge und Wartezeiten (Planmodell)
+Schritt 1: Gruppe 1: AD DS und DNS      Wartezeit 5 min
+Schritt 2: Gruppe 2: Datenbank          Wartezeit 10 min
+Schritt 3: Gruppe 3: Anwendung und Web  Wartezeit 5 min
+Gesamtdauer des Plans (nur Wartezeiten): 20 min
+
+## 7. Sicherungsschutz: Sicherungen selbst absichern (Prüfliste)
+Sicherung getrennt vom Produktionskonto              ok
+unveränderbare Kopie vorhanden                       LÜCKE
+Wiederherstellung geübt in den letzten 6 Monaten     LÜCKE
+Verschlüsselung                                      ok
+
+## 8. Fehlersuche Wiederanlauf: Prüfreihenfolge
+Sicherung schlägt fehl                           -> Platz, Berechtigung, Schattenkopien, Protokoll des Auftrags
+Wiederherstellung startet nicht                  -> Medium lesbar, Version des Programms, Schlüssel
+Failover-Test lief, Anwendung antwortet nicht    -> Namensauflösung, Adressen im Zielnetz, Reihenfolge

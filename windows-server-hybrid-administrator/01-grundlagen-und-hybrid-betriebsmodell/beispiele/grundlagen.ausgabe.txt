@@ -1,0 +1,54 @@
+
+## 1. Aufgabenlandkarte: welche Aufgabe eines Hybrid-Administrators wird in welchem Modul dieses Kurses geübt (eigene Zuordnung, keine Prüfungsgewichte)
+Identität (AD DS, Hybrid Identity)       Modul 2, 3
+Verwaltung und Hybrid-Management         Modul 1, 4
+Virtualisierung und Container            Modul 5
+Netzwerk (DHCP, DNS, Firewall, VPN)      Modul 6
+Speicher und Dateidienste                Modul 7
+Sicherheit und Härtung                   Modul 8
+Hochverfügbarkeit                        Modul 9
+Sicherung und Wiederanlauf               Modul 10
+Migration und Betrieb                    Modul 11
+Aufgaben ohne Modul: keine
+Die Landkarte ist eine eigene Zuordnung zum Kurs. Die offiziellen Prüfungsziele und ihre Gewichte stehen bei Microsoft und können sich ändern; sie wurden nicht gelesen.
+
+## 2. Hybrides Betriebsmodell: wohin gehört eine Last? (erfundene Regeln, erfundene Lasten)
+Dateiserver Standort A       -> lokal (mit Cloud-Verwaltung)
+Testumgebung Entwickler      -> Cloud-VM
+Fertigungssteuerung          -> lokal (mit Cloud-Verwaltung)
+Berichtsportal               -> Cloud-VM
+Die Regeln sind ein Gedankenmodell. Im Betrieb entscheiden Kosten, Verträge, Datenschutz und Lizenzen mit; sie wurden hier nicht bewertet.
+
+## 3. Werkzeugwahl: Aufgabe zu Verwaltungswerkzeug (Fachwissen, nicht geprüft)
+einmalige Einzelverwaltung eines Servers      Server Manager oder Windows Admin Center
+viele Server gleichartig ändern               PowerShell (Skript, Remoting)
+Benutzer und Gruppen im AD                    Active Directory-Verwaltungscenter oder PowerShell
+Server in der Cloud sichtbar machen           Azure Arc
+Richtlinien für Arbeitsstationen und Server   Gruppenrichtlinien
+Die Zuordnung ist Fachwissen und nicht geprüft; Oberflächen und Namen der Werkzeuge ändern sich.
+
+## 4. Objekt-Pipeline als Modell: Filtern, Sortieren, Auswählen auf Objekten (das Prinzip von PowerShell, hier in Python)
+Automatisch gestartet, aber gestoppt: ['Spooler']
+Eigenschaften je Objekt: ['Name', 'Start', 'Status']
+PowerShell reicht Objekte statt Text weiter (Verb-Substantiv-Befehle, Filtern mit Where-Object, Auswählen mit Select-Object). Das Beispiel zeigt nur das Prinzip; PowerShell war nicht installiert und nichts davon lief.
+
+## 5. Azure-Anbindung: Voraussetzungen für ein lokales Gerät prüfen (Checkliste als Modell)
+Ausgehender HTTPS-Zugang zu den Azure-Diensten          ok
+Zeit synchron                                           ok
+Konto mit passender Rolle für die Registrierung         FEHLT
+Namensauflösung nach außen                              ok
+Registrierung möglich: False
+Die Voraussetzungen sind allgemeine Beispiele; die genauen Anforderungen (Ports, Adressen, Rollen) stehen in der Microsoft-Dokumentation und wurden nicht geprüft.
+
+## 6. Sicherheitsdenken: Rollenvergabe auf Minimalprinzip prüfen (erfundene Zuweisungen)
+anna   Domänen-Admins     dauerhaft      PRÜFEN: hohe Rolle dauerhaft
+ben    Server-Operatoren  dauerhaft      ok
+cem    Domänen-Admins     befristet 8 h  ok
+dora   Hilfe-Desk         dauerhaft      ok
+Hohe Rechte nur befristet und nur für die Aufgabe: Das Prinzip kehrt in Modul 8 (JEA, LAPS) wieder. Die Rollennamen sind Beispiele.
+
+## 7. Fehlersuche: Symptom zu erstem Prüfschritt (Prüfreihenfolge)
+Anmeldung scheitert                              -> Uhrzeit, Konto gesperrt, Namensauflösung
+Gerät erscheint nicht in der Cloud-Verwaltung    -> Registrierungsstatus, ausgehender Zugang
+Skript läuft nicht                               -> Ausführungsrichtlinie, Rechte, Fehlermeldung vollständig lesen
+Immer zuerst die genaue Fehlermeldung lesen und die letzte Änderung benennen. Die Prüfpunkte sind Beispiele aus Fachwissen.

@@ -1,0 +1,43 @@
+
+## 1. Benutzer und Gruppen: verschachtelte Gruppen auflösen (A-G-DL-P-Muster als Modell)
+Mitglieder (effektiv) von DL_Freigabe_Vertrieb_Aendern: ['anna', 'ben']
+Konten in globale Gruppen, globale in domänenlokale, Rechte an die domänenlokalen: ein verbreitetes Muster (Fachwissen).
+
+## 2. Dienstkonten: Kennwortalter und Interaktivanmeldung prüfen (erfundene Konten)
+svc-sql      Kennwort älter als 1 Jahr
+svc-backup   Dienstkonto mit interaktiver Anmeldung
+svc-web      ok
+Verwaltete Dienstkonten wechseln ihr Kennwort selbst; das ist der Grund, sie vorzuziehen (Fachwissen, nicht ausgeführt).
+
+## 3. Organisationseinheiten und Delegierung: wer darf in welcher OE was (Modell)
+('helpdesk1', 'OU=Filiale1', 'Kennwort zurücksetzen') -> True
+('helpdesk1', 'OU=Filiale2', 'Kennwort zurücksetzen') -> False
+
+## 4. Verarbeitungsreihenfolge von Gruppenrichtlinien: Standort, Domäne, Organisationseinheit (spätere gewinnen), Erzwingen, Vererbung blockieren
+Ergebnis: {'Hintergrund': 'weiß', 'Bildschirmschoner': '5 min'}
+Ohne die erzwungene Einstellung: {'Hintergrund': 'weiß', 'Bildschirmschoner': '10 min'}
+Die Reihenfolge Standort, Domäne, OE (LSDOU) und die Wirkung von „Erzwingen“ folgen meinem Fachwissen; das Modell ersetzt keinen Ergebnissatz-Bericht am echten System.
+
+## 5. Preferences gegen Policies: Einstellungen, die der Benutzer wieder ändern darf (Modell)
+Laufwerk H: verbinden                Preference Benutzer kann ändern: ja
+Bildschirmsperre nach 10 Minuten     Policy     Benutzer kann ändern: nein
+
+## 6. Sicherheits-Baselines: Ist-Werte gegen Soll-Werte prüfen (erfundene Werte)
+Kennwortlänge    soll 14           ist 8            ABWEICHUNG
+Sperrschwelle    soll 5            ist 5            ok
+Gast-Konto       soll deaktiviert  ist deaktiviert  ok
+Die Werte sind Beispiele; Microsoft veröffentlicht eigene Baselines, die hier nicht gelesen wurden.
+
+## 7. Verwaltung mit Skript: Massenänderung zuerst als Trockenlauf (Modell mit CSV)
+WÜRDE ANLEGEN: anna in OE Vertrieb
+WÜRDE ANLEGEN: ben in OE Einkauf
+WÜRDE ANLEGEN: dora in OE Vertrieb
+Trockenlauf: nichts geändert.
+Massenänderungen immer erst als Trockenlauf anzeigen (in PowerShell der Schalter -WhatIf, nach meinem Fachwissen).
+
+## 8. Fehlersuche Gruppenrichtlinie: Wirkt die Einstellung? Prüfreihenfolge
+1 Ist die Richtlinie mit der richtigen OE verknüpft und aktiv?
+2 Ist das Objekt (Benutzer/Computer) in dieser OE?
+3 Filterung nach Sicherheitsgruppe oder WMI?
+4 Wurde die Replikation abgeschlossen (Domänencontroller, Ordner SYSVOL)?
+5 Ergebnisbericht am Client lesen, welche Richtlinie die Einstellung setzt
