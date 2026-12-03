@@ -19,4 +19,4 @@ Das zugehörige Kapitel des Skripts: [skript.md](skript.md) (aus LaTeX umgewande
 ## Stand
 
 - Skriptkapitel: verfügbar
-- Eigenständige Übungsreihe (Skripte, Testdateien, Lösungen) zu diesem Modul: noch nicht Teil des Repositories
+- Übung mit Schritt-für-Schritt-Anleitung: [uebung.md](uebung.md) (nicht erprobt; ohne Skript- und Testdateien)
