@@ -5,7 +5,7 @@ Lernskript zu den 100 wichtigsten Gruppenrichtlinien für Windows 11 in Active-D
 ## Wichtig: Was dieses Repository (noch) ist
 
 - Es enthält das **Skript als Markdown**, ein Kapitel pro Modul (`skript.md`), dazu [Einleitung](docs/skript-einleitung.md), [Quellenverzeichnis](docs/skript-quellenverzeichnis.md) und [Index](docs/richtlinien-index.md) im Ordner `docs`.
-- Eine eigenständige Übungsreihe mit Skripten, Testdateien und Lösungen je Modul ist **noch nicht** Teil des Repositories (die Übungsaufgaben am Kapitelende gehören zum Skript).
+- Je Modul gibt es eine Pilotübung mit Schritt-für-Schritt-Anleitung (`uebung.md`) zu vier der Richtlinien, dazu [Labor einrichten](werkzeuge-einrichten.md), [nicht bestätigte Befehle](befehle-nicht-bestaetigt.md) und [Anmerkungen zum Lehrplan](lehrplan-korrekturen.md). **Die Übungen wurden nicht ausgeführt.** Sie decken nicht alle 100 Richtlinien ab (Auswahl: Priorität 1, Computerkonfiguration; die Kontorichtlinien 1 bis 4 fehlen bewusst). Testdateien und fertige Lösungsskripte außerhalb der Übungstexte gibt es nicht (die Übungsaufgaben am Kapitelende gehören zum Skript).
 - **Die Beispiele (PowerShell, INF-Sicherheitsvorlagen) wurden für dieses Repository nicht ausgeführt.** Sie ändern Gruppenrichtlinien, Registrywerte und Sicherheitseinstellungen. Nur in einer Testumgebung (Testdomäne, Pilot-OU) verwenden, nie ungeprüft produktiv.
 - Die Stundenangabe (1 Stunde je Richtlinie, 100 Stunden insgesamt) ist laut Einleitung eine Annahme und nicht aus dem Lehrplan abgeleitet.
 - Die Recherche beruhte laut Quellenverzeichnis nur auf Suchausschnitten der Microsoft-Dokumentation; für die Module 02 bis 07 liegt keine vollständige Einzelliste der Adressen vor. Maßgeblich ist immer die aktuelle Dokumentation von Microsoft.
