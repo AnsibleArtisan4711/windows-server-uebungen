@@ -38,6 +38,12 @@ Alle Übungen laufen in einem isolierten Hyper-V-Labor ohne Verbindung zu produk
 
 Vor jedem Modul einen Checkpoint anlegen (`m00-labor-fertig`, danach `mNN-ende`). Die Übungen nehmen die deutsche Oberfläche an (Gruppen `Domänen-Benutzer`, `Jeder`, NetBIOS-Name `CORP`). Bei englischer Oberfläche ersetzt du die Namen, die Stellen sind im Text vermerkt.
 
+## Weitere Dateien
+
+- [werkzeuge-einrichten.md](werkzeuge-einrichten.md): Labor, Netz, Testdaten, Aufräumen
+- [befehle-nicht-bestaetigt.md](befehle-nicht-bestaetigt.md): was nicht geprüft ist
+- [lehrplan-korrekturen.md](lehrplan-korrekturen.md): Anmerkungen zum Lehrplan
+
 ## Was geprüft wurde
 
 - **Windows:** nichts ausgeführt. Cmdlets, Parameter und Dokumentationsaussagen wurden stichprobenweise gegen Microsoft Learn geprüft (Datum und Umfang stehen im Warnhinweis jeder Übung). Alles Übrige ist mit „nicht bestätigt“ oder „sinngemäß“ markiert, besonders Menünamen, erwartete Ausgaben und das Verhalten von DFS und Druckverteilung.
