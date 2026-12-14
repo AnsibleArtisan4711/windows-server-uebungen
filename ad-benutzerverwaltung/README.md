@@ -8,6 +8,12 @@ Praxisübung zur Benutzerverwaltung in einer **eigenen, isolierten Test-Domäne*
 |---|---|---|
 | [01-benutzerverwaltung](01-benutzerverwaltung/) | 01.1 Benutzerverwaltung im Active Directory (Benutzer anlegen, Alltag, Rechte über A-G-DL-P) | Aufbau |
 
+## Weitere Dateien
+
+- [werkzeuge-einrichten.md](werkzeuge-einrichten.md): Labor in Kurzfassung (Rechner, Netz, Dateien, Aufräumen).
+- [befehle-nicht-bestaetigt.md](befehle-nicht-bestaetigt.md): was nicht bestätigt ist.
+- [lehrplan-korrekturen.md](lehrplan-korrekturen.md): Hinweis, dass es keinen Excel-Lehrplan gibt.
+
 ## Stand
 
 **Entwurf.** Die PowerShell-Skripte wurden mit einem simulierten ActiveDirectory-Modul getestet, nicht in einem echten Active Directory. Einzelne Befehle und Ausgaben sind in der Übung als „nicht bestätigt“ gekennzeichnet. Abweichungen bitte als Issue melden.
