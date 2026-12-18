@@ -14,6 +14,7 @@ Praktische Übungen und Lernskripte zu Windows Server, Active Directory und Grup
 | [gruppenrichtlinien](gruppenrichtlinien/) | Lernskript | 100 Gruppenrichtlinien in 10 Modulen |
 | [wsus-und-update-verwaltung](wsus-und-update-verwaltung/) | Übungsreihe | WSUS und Update-Verwaltung, 12 Module (104 UE), Hyper-V-Labor |
 | [zertifikatsdienste-und-pki](zertifikatsdienste-und-pki/) | Übungsreihe | Zertifikatsdienste und PKI (AD CS), 12 Module (116 UE), Hyper-V-Labor |
+| [windows-server-2025](windows-server-2025/) | Übungsreihe | Windows Server 2025, 12 Module (108 UE); Windows nicht ausgeführt, Python-Rechenmodelle im Container |
 | [remotedesktopdienste-rds](remotedesktopdienste-rds/) | Übungsreihe | Remotedesktopdienste (RDS), 13 Module (104 UE), Hyper-V-Labor |
 | [windows-admin-center](windows-admin-center/) | Übungsreihe | Windows Admin Center, 9 Module (52 UE), Hyper-V-Labor |
 | [windows-server-hybrid-administrator](windows-server-hybrid-administrator/) | Übungsreihe (A04) | Windows Server Hybrid Administrator, 12 Module (115 UE); Python-Modelle, nichts auf Windows oder Azure ausgeführt |
